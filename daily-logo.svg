@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="glass" cx="48%" cy="55%" r="70%">
+      <stop offset="0" stop-color="#0b1713"/>
+      <stop offset=".58" stop-color="#13241a"/>
+      <stop offset=".84" stop-color="#365628"/>
+      <stop offset="1" stop-color="#86c444"/>
+    </radialGradient>
+    <linearGradient id="rim" x2=".28" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#b9fd72"/>
+      <stop offset=".46" stop-color="#426d35"/>
+      <stop offset="1" stop-color="#719b50"/>
+    </linearGradient>
+    <linearGradient id="track" x2=".32" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#5a8150"/>
+      <stop offset="1" stop-color="#263c30"/>
+    </linearGradient>
+    <linearGradient id="progress" x2=".33" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#d9ff7b"/>
+      <stop offset=".5" stop-color="#c1fa6e"/>
+      <stop offset="1" stop-color="#90e45d"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="url(#glass)" stroke="url(#rim)" stroke-width="1.1"/>
+  <circle cx="31.8" cy="31.8" r="19.7" fill="none" stroke="url(#track)" stroke-width="5.9"/>
+  <path d="M33.8 12.2a19.7 19.7 0 1 1-20.5 26.4" fill="none" stroke="url(#progress)" stroke-width="5.9" stroke-linecap="round"/>
+  <path d="m25.4 31.7 4.9 4.9 9.7-9.9" fill="none" stroke="url(#progress)" stroke-width="4.65" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
