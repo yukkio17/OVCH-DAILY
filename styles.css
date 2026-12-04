@@ -92,9 +92,7 @@ main:focus { outline: none; }
 .topline { display: flex; align-items: center; min-height: 24px; gap: 14px; justify-content: space-between; margin-bottom: 17px; }
 .date-caption { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; font-weight: 700; }
 .date-caption svg { color: #99ad9b; }
-.demo-label { display: inline-flex; align-items: center; gap: 7px; border: 1px solid #2c382e; border-radius: 30px; background: #1b221c; color: #b1c2b3; padding: 4px 10px; font-size: 10px; font-weight: 800; }
-.demo-label:hover { border-color: #5e795b; }
-.demo-label i, .chart-key i { width: 6px; height: 6px; border-radius: 50%; background: #a0cc8f; }
+.chart-key i { width: 6px; height: 6px; border-radius: 50%; background: #a0cc8f; }
 .intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 25px; }
 h1 { font-size: clamp(36px, 4vw, 52px); font-weight: 800; letter-spacing: -.065em; line-height: 1.03; }
 .intro p { margin-top: 9px; color: var(--muted); font-size: 13px; font-weight: 600; }

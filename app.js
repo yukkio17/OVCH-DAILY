@@ -1,7 +1,7 @@
 import {
   types, asDate, dayKey, plusDays, startMonth, viewDays,
-  periodsInView, goalForDay, progress, cellStatus, sample,
-} from './model.js';
+  periodsInView, goalForDay, progress, cellStatus,
+} from './model.js?v=2';
 
 const paths = {
   grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
@@ -54,11 +54,11 @@ let timer;
 function load() {
   try {
     const saved = JSON.parse(localStorage.getItem(storeKey));
-    if (Array.isArray(saved?.habits)) return saved;
+    if (Array.isArray(saved?.habits)) return { habits: saved.habits };
   } catch {
     // The tracker can still be used in memory when device storage is unavailable.
   }
-  return { habits: sample(today), demo: true };
+  return { habits: [] };
 }
 
 let state = load();
@@ -262,7 +262,6 @@ function render() {
   dashboard.innerHTML = `
     <div class="topline">
       <div class="date-caption">${icon('calendar', 16)} <span>${cap(fullDate(today))}</span></div>
-      ${state.demo ? '<button class="demo-label" type="button" data-action="settings" title="Управление демонстрационными данными"><i></i> Демо-данные</button>' : ''}
     </div>
     <header class="intro">
       <div><h1>${title}</h1><p>${page === 'tracker' ? 'Отмечайте привычки и следите за своими целями.' : 'Ваши результаты за выбранный период.'}</p></div>
@@ -364,9 +363,6 @@ function settings() {
   showDialog(`${dialogTitle('Настройки')}
     <div class="setting-row"><span class="stat-icon lime">${icon('info')}</span><div><h3>Хранение данных</h3>
     <p>Привычки и отметки сохраняются в приложении на этом устройстве.</p></div></div>
-    ${state.demo ? `<div class="setting-row"><span class="stat-icon purple">${icon('sparkles')}</span><div><h3>Демо-данные</h3>
-    <p>Удалите примеры перед началом или настройте их под себя.</p>
-    <button class="button secondary" type="button" data-action="clear-demo">Удалить примеры</button></div></div>` : ''}
     <div class="dialog-actions"><button class="button primary" type="button" data-action="close">Готово</button></div>`);
 }
 
@@ -374,12 +370,6 @@ function confirmDelete(habit) {
   showDialog(`${dialogTitle('Удалить привычку?')}<p class="dialog-copy">«${escapeHTML(habit.name)}» и все её отметки будут удалены.</p>
     <div class="dialog-actions"><button class="button secondary" type="button" data-action="edit" data-id="${habit.id}" autofocus>Отмена</button>
       <button class="button danger solid" type="button" data-action="remove" data-id="${habit.id}">Удалить</button></div>`);
-}
-
-function confirmClearDemo() {
-  showDialog(`${dialogTitle('Удалить примеры?')}<p class="dialog-copy">Демонстрационные привычки будут удалены вместе с их отметками. Добавленные вами привычки сохранятся.</p>
-    <div class="dialog-actions"><button class="button secondary" type="button" data-action="settings" autofocus>Отмена</button>
-      <button class="button danger solid" type="button" data-action="remove-demo">Удалить примеры</button></div>`);
 }
 
 function toggle(habit, key) {
@@ -405,12 +395,6 @@ document.addEventListener('click', event => {
     case 'settings': settings(); return;
     case 'close': dialog.close(); return;
     case 'delete': if (habit) confirmDelete(habit); return;
-    case 'clear-demo': confirmClearDemo(); return;
-    case 'remove-demo':
-      state = { habits: state.habits.filter(item => !['training', 'reading', 'walk', 'museum', 'journal', 'meditation'].includes(item.id)), demo: false };
-      persist('Демо-данные удалены');
-      dialog.close();
-      break;
     case 'remove':
       state.habits = state.habits.filter(item => item !== habit);
       persist('Привычка удалена');

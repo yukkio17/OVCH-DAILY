@@ -83,23 +83,3 @@ export function cellStatus(habit, date) {
   }
   return 'empty';
 }
-
-export function sample(today) {
-  const monday = startWeek(today);
-  const last = (today.getDay() + 6) % 7;
-  const demo = [
-    ['training', 'Тренировка дома', 'weekly', 3, 'dumbbell', 'lime', [0, 2, 4]],
-    ['reading', 'Чтение', 'weekly', 4, 'book', 'purple', [0, 1, 3]],
-    ['walk', 'Прогулка', 'weekly', 5, 'footprints', 'blue', [0, 1, 2, 4]],
-    ['museum', 'Поход в музей', 'monthly', 2, 'sparkles', 'peach', [2]],
-    ['journal', 'Дневник', 'daily', 1, 'pen', 'purple', [0, 2, 3]],
-    ['meditation', 'Медитация', 'daily', 1, 'sun', 'lime', [0, 1, 2, 3, 4]],
-  ];
-  return demo.map(([id, name, type, target, icon, color, weekdays]) => ({
-    id, name, type, target, icon, color,
-    days: [...new Set([
-      ...weekdays.map(day => dayKey(plusDays(monday, day - 7))),
-      ...weekdays.filter(day => day <= last).map(day => dayKey(plusDays(monday, day))),
-    ])],
-  }));
-}
